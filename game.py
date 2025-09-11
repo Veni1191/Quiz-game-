@@ -48,17 +48,42 @@ def draw():
     screen.draw.filled_rect(skip_box,"#ce4257")
     for ans_box in ans_boxes:
         screen.draw.filled_rect(ans_box,"#ff477e")
+
+    marquee_msg = f"Welcome to the quiz game...You are at Q{question_index}/{question_count}"
+    screen.draw.textbox(marquee_msg,marquee_box,color = "#b23a48")
+    screen.draw.textbox(str(timer),timer_box,color = "#fcd5ce",shadow = (0.5,0.5),scolor = "#f8edeb")
+    screen.draw.textbox(f"score:{score}",score_box, color = "#fcd5ce")
+    screen.draw.textbox("Skip",skip_box,color = "#f5cac3",angle = -90)
+    screen.draw.textbox("Hello world!",question_box,color = "#fcb9b2",shadow = (0.5,0.5),scolor = "#f8edeb")
+    for ans_box in ans_boxes:
+        screen.draw.textbox("Hello!",ans_box,color = "#f8edeb")
+
+    
     
 
 
 
-
-
-
 def update():
-    pass
+    move_marquee()
 
 
+def move_marquee():
+    marquee_box.x = marquee_box.x - 2
+    if marquee_box.right < 0:
+        marquee_box.left = WIDTH
+
+def read_question_file():
+    global question_count,questions
+    q_file = open(question_file,"r")
+    for question in q_file:
+        questions.append(question)
+        question_count +=1
+    q_file.close()
+
+def read_next_question():
+    global question_index
+    question_index = question_index+1
+    return questions.pop(0).split(",")
 
 
 
