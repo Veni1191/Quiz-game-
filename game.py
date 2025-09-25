@@ -59,12 +59,8 @@ def draw():
         screen.draw.textbox("Hello!",ans_box,color = "#f8edeb")
 
     
-    
-
-
-
-def update():
-    move_marquee()
+    def update():
+      move_marquee()
 
 
 def move_marquee():
@@ -86,6 +82,45 @@ def read_next_question():
     return questions.pop(0).split(",")
 
 
+def on_mouse_down(pos):
+    index = 1 
+    for ans_box in ans_boxes:
+        if ans_box.collidepoint(pos):
+            if index == int(question[5]):
+                correct_answer()
+
+            else:
+                game_over()
+
+        index+=1
+    if skip_box.collidepoint(pos):
+        skip_question()
+
+def correct_answer():
+    global score, question, timer, questions
+    score +=1
+    if questions:
+        question = read_next_question()
+        timer = 10
+    else:
+        game_over()
+
+def game_over():
+    global is_game_over, timer, question
+    msg = f"Game over, You have got {score} questions correct!"
+    question = [msg,"-","-","-","-",5]
+    timer = 0
+    is_game_over = True
+
+
+
+
+
+
+
+
+
+    
 
 
 
@@ -111,7 +146,8 @@ def read_next_question():
 
 
 
-
+read_question_file()
+question = read_next_question()
 pgzrun.go()
 
 
