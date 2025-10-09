@@ -54,9 +54,13 @@ def draw():
     screen.draw.textbox(str(timer),timer_box,color = "#fcd5ce",shadow = (0.5,0.5),scolor = "#f8edeb")
     screen.draw.textbox(f"score:{score}",score_box, color = "#fcd5ce")
     screen.draw.textbox("Skip",skip_box,color = "#f5cac3",angle = -90)
-    screen.draw.textbox("Hello world!",question_box,color = "#fcb9b2",shadow = (0.5,0.5),scolor = "#f8edeb")
+    screen.draw.textbox(question[0],question_box,color = "#fcb9b2",shadow = (0.5,0.5),scolor = "#f8edeb")
+    index = 1
     for ans_box in ans_boxes:
-        screen.draw.textbox("Hello!",ans_box,color = "#f8edeb")
+          screen.draw.textbox(question[index],ans_box,color = "#f8edeb")
+          index +=1
+          
+        
 
     
     def update():
@@ -112,42 +116,26 @@ def game_over():
     timer = 0
     is_game_over = True
 
+def skip_question():
+    global questions, is_game_over, timer
+    if questions and not is_game_over:
+        question = read_next_question()
+        timer = 10
+    else:
+        game_over()
 
+def update_timer():
+    global timer
+    if timer:
+        timer -=1
+    else:
+        game_over()
 
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        
 
 read_question_file()
 question = read_next_question()
+clock.schedule_interval(update_timer,1)
 pgzrun.go()
 
 
