@@ -117,7 +117,7 @@ def game_over():
     is_game_over = True
 
 def skip_question():
-    global questions, is_game_over, timer
+    global question, is_game_over, timer
     if questions and not is_game_over:
         question = read_next_question()
         timer = 10
